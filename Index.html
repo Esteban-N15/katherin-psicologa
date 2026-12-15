@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perfil profesional de Katherin Guisella Yandún Girón, Psicóloga acreditada por COLPSIC (T.P. No. 312168). Experiencia en APS, urgencias y acompañamiento psicosocial.">
+    <title>Katherin Guisella Yandún Girón | Psicóloga · T.P. 312168</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap');
+
+        :root {
+            --bg-ivory: #fdf9fb;
+            --bg-surface: #ffffff;
+            --plum-deep: #581c4c;
+            --plum-mid: #7e2262;
+            --rose-accent: #c84b7e;
+            --lilac-soft: #7c5dfa;
+            --ink-main: #231722;
+            --ink-muted: #685665;
+            --line-rose: rgba(190, 75, 126, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-ivory);
+            color: var(--ink-main);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-serif-disp {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Fondo luminoso con halos suaves */
+        .botanical-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(200, 75, 126, 0.11), transparent 42%),
+                radial-gradient(circle at 88% 16%, rgba(124, 93, 250, 0.10), transparent 44%),
+                radial-gradient(circle at 75% 82%, rgba(236, 72, 153, 0.08), transparent 48%),
+                var(--bg-ivory);
+        }
+
+        /* Canvas animado por JavaScript */
+        #bg-motion-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #top-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #581c4c, #c84b7e, #7c5dfa);
+            z-index: 60;
+        }
+
+        header, main, footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .psych-surface {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--line-rose);
+            border-radius: 22px;
+            box-shadow: 0 10px 30px -18px rgba(88, 28, 76, 0.25);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .psych-surface:hover {
+            transform: translateY(-5px);
+            border-color: rgba(200, 75, 126, 0.42);
+            box-shadow: 0 20px 38px -16px rgba(126, 34, 98, 0.22);
+        }
+
+        .text-plum-gradient {
+            background: linear-gradient(125deg, #581c4c 0%, #b83b72 55%, #6d4aff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .gentle-float {
+            animation: gentleFloat 6.5s ease-in-out infinite;
+        }
+
+        .area-btn.active {
+            background: linear-gradient(135deg, #6d285a, #c84b7e);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 18px -8px rgba(126, 34, 98, 0.55);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-progress"></div>
+    <div class="botanical-canvas"></div>
+    <canvas id="bg-motion-canvas"></canvas>
+
+    <!-- Navegación -->
+    <header class="sticky top-0 z-50 bg-[#fdf9fb]/88 backdrop-blur-md border-b border-[#e8d5e1]">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#6d285a] text-white flex items-center justify-center font-serif-disp text-lg font-bold shadow-sm">
+                    K
+                </span>
+                <div class="leading-tight">
+                    <span class="block text-sm font-bold text-[#2b1727]">Katherin Yandún</span>
+                    <span class="block text-[11px] text-[#9d3b69] font-medium">Psicóloga · T.P. 312168</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm text-[#4e384a] font-medium">
+                <a href="#inicio" class="hover:text-[#9d3b69] transition">Inicio</a>
+                <a href="#enfoque" class="hover:text-[#9d3b69] transition">Enfoque</a>
+                <a href="#experiencia" class="hover:text-[#9d3b69] transition">Experiencia</a>
+                <a href="#formacion" class="hover:text-[#9d3b69] transition">Formación</a>
+                <a href="#contacto" class="hover:text-[#9d3b69] transition">Contacto</a>
+            </nav>
+
+            <a href="https://wa.me/573143228270" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-full bg-[#6d285a] hover:bg-[#863270] text-white text-xs font-semibold tracking-wide transition inline-flex items-center gap-2 shadow-sm">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="inicio" class="py-16 lg:py-24 px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f9e6ef] border border-[#eab9cf] text-[#7e2262] text-xs font-semibold">
+                        <i class="fa-solid fa-award text-[#c84b7e]"></i>
+                        <span>Psicóloga · Tarjeta Profesional No. 312168 (COLPSIC)</span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.03] font-serif-disp text-[#231722]">
+                        Katherin Guisella <br>
+                        <span class="text-plum-gradient italic">Yandún Girón</span>
+                    </h1>
+
+                    <p class="text-[#544251] text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Psicóloga titulada de la Corporación Universitaria Iberoamericana, con trayectoria en <strong class="text-[#231722]">Atención Primaria en Salud (APS), urgencias hospitalarias y acompañamiento psicosocial comunitario</strong>. Comprometida con una atención humana, ética, preventiva y cercana.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#experiencia" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#6d285a] to-[#c84b7e] text-white font-semibold text-sm hover:opacity-95 transition inline-flex items-center gap-2 shadow-md shadow-[#c84b7e]/20">
+                            <span>Conocer Trayectoria</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#formacion" class="px-6 py-3.5 rounded-full bg-white border border-[#e3c7d5] text-[#4b2741] font-semibold text-sm hover:border-[#c84b7e] transition">
+                            Diplomados y Cursos
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-5 pt-6 border-t border-[#ebd5e0] max-w-xl">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-[#6d285a] font-serif-disp">APS &amp; Crisis</div>
+                            <div class="text-xs text-[#685665] mt-0.5">Urgencias y contención</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-[#c84b7e] font-serif-disp">COLPSIC</div>
+                            <div class="text-xs text-[#685665] mt-0.5">T.P. No. 312168</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-[#6d4aff] font-serif-disp">Psicosocial</div>
+                            <div class="text-xs text-[#685665] mt-0.5">Prevención y comunidad</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta ejecutiva lateral limpia -->
+                <div class="lg:col-span-5 gentle-float">
+                    <div class="psych-surface p-7">
+                        <div class="flex items-center gap-4">
+                            <img src="./perfil.jpeg" alt="Katherin Guisella Yandún Girón"
+                                 class="w-20 h-20 rounded-full object-cover border-2 border-[#d98cb0] shadow-sm shrink-0"
+                                 onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/initials/svg?seed=Katherin+Guisella+Yandun&backgroundColor=f3d5e3&textColor=581c4c';">
+                            <div>
+                                <h2 class="text-2xl font-bold text-[#231722] font-serif-disp leading-snug">Katherin Yandún Girón</h2>
+                                <p class="text-xs text-[#b83b72] font-semibold mt-0.5">Psicóloga · Enfoque Psicosocial y Clínico</p>
+                                <p class="text-xs text-[#685665] mt-1.5"><i class="fa-solid fa-location-dot mr-1 text-[#c84b7e]"></i>Ipiales, Nariño, Colombia</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-[#f1dde7] space-y-3 text-sm text-[#544251]">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-id-card text-[#9d2463] w-4"></i>
+                                <span>Tarjeta Profesional No. <strong class="text-[#231722]">312168</strong> (COLPSIC)</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-envelope text-[#9d2463] w-4"></i>
+                                <a href="mailto:kathegiron39@gmail.com" class="hover:text-[#9d2463] transition">kathegiron39@gmail.com</a>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-phone text-[#9d2463] w-4"></i>
+                                <a href="https://wa.me/573143228270" target="_blank" rel="noopener noreferrer" class="hover:text-[#9d2463] transition">314 322 8270</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ENFOQUE PROFESIONAL -->
+        <section id="enfoque" class="py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="fade-up mb-12">
+                    <span class="text-xs uppercase tracking-widest text-[#b83b72] font-bold">Áreas de intervención</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold text-[#231722] mt-1 font-serif-disp">Competencias y Enfoque</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="psych-surface p-7 fade-up">
+                        <div class="w-12 h-12 rounded-2xl bg-[#fce7f3] text-[#9d2463] flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#231722] mb-2">Primeros Auxilios Psicológicos y Crisis</h3>
+                        <p class="text-sm text-[#5c4959] leading-relaxed">
+                            Contención emocional, apoyo en triage psicológico, atención en crisis, ideación suicida y acompañamiento en situaciones de urgencia con calidez y criterio profesional.
+                        </p>
+                    </div>
+
+                    <div class="psych-surface p-7 fade-up">
+                        <div class="w-12 h-12 rounded-2xl bg-[#f3e8ff] text-[#6d28d9] flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#231722] mb-2">Acompañamiento Psicosocial y Comunitario</h3>
+                        <p class="text-sm text-[#5c4959] leading-relaxed">
+                            Atención con enfoque psicosocial a víctimas y población vulnerable, prevención de violencias de género y sexual, manejo de SPA y articulación con rutas de atención.
+                        </p>
+                    </div>
+
+                    <div class="psych-surface p-7 fade-up">
+                        <div class="w-12 h-12 rounded-2xl bg-[#fae8ff] text-[#86198f] flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#231722] mb-2">Promoción, Prevención y Neuroeducación</h3>
+                        <p class="text-sm text-[#5c4959] leading-relaxed">
+                            Talleres comunitarios, prevención en salud mental, terapia cognitivo-conductual, evaluación de riesgo psicosocial y estrategias de neuroeducación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA PROFESIONAL -->
+        <section id="experiencia" class="py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="fade-up mb-12">
+                    <span class="text-xs uppercase tracking-widest text-[#b83b72] font-bold">Trayectoria laboral y práctica</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold text-[#231722] mt-1 font-serif-disp">Experiencia Profesional</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+                    <div class="psych-surface p-8 border-l-4 border-l-[#9d2463] fade-up">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#9d2463]">IPS Municipal de Ipiales</span>
+                            <span class="text-xs text-[#685665] font-medium">6 meses</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#231722]">Psicóloga · Atención Primaria en Salud (APS) y Urgencias</h3>
+                        <ul class="mt-4 space-y-2.5 text-sm text-[#544251] list-disc list-inside leading-relaxed">
+                            <li>Primeros auxilios psicológicos (PAP) y contención emocional en el área de urgencias hospitalarias.</li>
+                            <li>Apoyo en triage psicológico y atención en crisis, ideación suicida y violencias.</li>
+                            <li>Ejecución de actividades de promoción de la salud mental y prevención en APS.</li>
+                            <li>Orientación, canalización y articulación con rutas de atención municipal.</li>
+                        </ul>
+                    </div>
+
+                    <div class="psych-surface p-8 border-l-4 border-l-[#7c5dfa] fade-up">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#6d4aff]">Diócesis de Ipiales</span>
+                            <span class="text-xs text-[#685665] font-medium">Feb 2025 – Oct 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#231722]">Psicóloga (Práctica Social) · Acompañamiento Psicosocial</h3>
+                        <ul class="mt-4 space-y-2.5 text-sm text-[#544251] list-disc list-inside leading-relaxed">
+                            <li>Acompañamiento psicosocial comunitario dirigido a población vulnerable.</li>
+                            <li>Diseño y facilitación de talleres preventivos y metodologías participativas.</li>
+                            <li>Trabajo interdisciplinario y orientación en rutas de bienestar psicosocial.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMACIÓN, DIPLOMADOS Y CURSOS -->
+        <section id="formacion" class="py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="fade-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-[#b83b72] font-bold">Respaldo académico</span>
+                        <h2 class="text-4xl sm:text-5xl font-bold text-[#231722] mt-1 font-serif-disp">Formación, Diplomados y Cursos</h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button data-area="all" class="area-btn active px-4 py-2 rounded-full text-xs font-semibold border border-[#e3c7d5] bg-white transition">Todo</button>
+                        <button data-area="titulos" class="area-btn px-4 py-2 rounded-full text-xs font-semibold border border-[#e3c7d5] bg-white transition">Títulos</button>
+                        <button data-area="clinica-salud" class="area-btn px-4 py-2 rounded-full text-xs font-semibold border border-[#e3c7d5] bg-white transition">Clínica, Salud y Psicosocial</button>
+                        <button data-area="educacion-sst" class="area-btn px-4 py-2 rounded-full text-xs font-semibold border border-[#e3c7d5] bg-white transition">Educación, SST y Gestión</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Títulos -->
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="titulos">
+                        <span class="text-xs font-bold text-[#9d2463]">Corp. Universitaria Iberoamericana · 2025</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Psicóloga · T.P. No. 312168 (COLPSIC)</h4>
+                        <p class="text-xs text-[#685665] mt-2">Título profesional de Psicóloga acreditado ante el Colegio Colombiano de Psicólogos.</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="titulos">
+                        <span class="text-xs font-bold text-[#9d2463]">SENA · 2015</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Técnico en Asesoría Comercial y Operaciones de Entidades Financieras</h4>
+                        <p class="text-xs text-[#685665] mt-2">Formación técnica en orientación al cliente y procesos comerciales.</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="titulos">
+                        <span class="text-xs font-bold text-[#9d2463]">I.E. Pérez Pallares · 2013</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Bachiller Académico</h4>
+                        <p class="text-xs text-[#685665] mt-2">Educación media académica en Ipiales, Nariño.</p>
+                    </div>
+
+                    <!-- Clínica, Salud y Psicosocial -->
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="clinica-salud">
+                        <span class="text-xs font-bold text-[#b83b72]">Diplomado · Eidec (May 2026)</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Diplomado en Psicología Clínica y de la Salud</h4>
+                        <p class="text-xs text-[#685665] mt-2">120 horas · Intervención clínica y promoción de la salud.</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="clinica-salud">
+                        <span class="text-xs font-bold text-[#b83b72]">Diplomado · Eduversio (May 2026)</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Diplomado en Terapia Cognitivo Conductual</h4>
+                        <p class="text-xs text-[#685665] mt-2">140 horas · Incluye cursos en Reestructuración Cognitiva y Técnicas Conductuales (40h c/u).</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="clinica-salud">
+                        <span class="text-xs font-bold text-[#b83b72]">SENA · Nov–Dic 2025</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Salud Mental, Víctimas, Violencias y SPA</h4>
+                        <p class="text-xs text-[#685665] mt-2">Prevención en salud mental, enfoque psicosocial a víctimas del conflicto armado, violencias de género/sexual y consumo de SPA.</p>
+                    </div>
+
+                    <!-- Educación, SST y Gestión -->
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="educacion-sst">
+                        <span class="text-xs font-bold text-[#6d4aff]">Diplomado · IBERO (Ago 2025)</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Diplomado en Seguridad y Salud en el Trabajo: Riesgo Psicosocial</h4>
+                        <p class="text-xs text-[#685665] mt-2">144 horas · Prevención y gestión del riesgo psicosocial.</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="educacion-sst">
+                        <span class="text-xs font-bold text-[#6d4aff]">Diplomado · Eduversio (Abr 2026)</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Diplomado en Docencia Universitaria con Énfasis en Neuroeducación</h4>
+                        <p class="text-xs text-[#685665] mt-2">160 horas · Incluye Neuropsicología del Aprendizaje y Retos y Transformaciones de la Educación Superior.</p>
+                    </div>
+
+                    <div class="psych-surface p-6 edu-item fade-up" data-area="educacion-sst">
+                        <span class="text-xs font-bold text-[#6d4aff]">IBERO &amp; SENA</span>
+                        <h4 class="text-base font-bold text-[#231722] mt-1">Inclusión y Diversidad · Talento Humano y Ofimática</h4>
+                        <p class="text-xs text-[#685665] mt-2">Diplomado en Inclusión y Diversidad (60h, IBERO) y formación SENA en Talento Humano, Recursos Humanos y herramientas de oficina.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="py-20 px-6">
+            <div class="max-w-4xl mx-auto psych-surface p-10 md:p-12 text-center fade-up">
+                <span class="text-xs uppercase tracking-widest text-[#b83b72] font-bold">Contacto directo</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-[#231722] mt-1 mb-3 font-serif-disp">Katherin Guisella Yandún Girón</h2>
+                <p class="text-[#544251] max-w-xl mx-auto mb-8 text-sm sm:text-base">
+                    Disponible para oportunidades profesionales en salud, acompañamiento psicosocial, orientación comunitaria, educación o bienestar laboral.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="mailto:kathegiron39@gmail.com"
+                       class="px-6 py-3.5 rounded-full bg-[#6d285a] text-white font-semibold text-sm hover:bg-[#863270] transition inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>kathegiron39@gmail.com</span>
+                    </a>
+                    <a href="https://wa.me/573143228270" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-3.5 rounded-full bg-[#fdf0f6] border border-[#e6b8ce] text-[#6d285a] font-semibold text-sm hover:bg-[#f9e1ed] transition inline-flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-[#c84b7e]"></i>
+                        <span>314 322 8270</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-8 px-6 border-t border-[#e8d5e1] text-center text-xs text-[#685665]">
+        © 2026 Katherin Guisella Yandún Girón · Psicóloga T.P. 312168 · Ipiales, Nariño
+    </footer>
+
+    <script>
+        // Barra de progreso superior
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+            document.getElementById('top-progress').style.width = `${pct}%`;
+        });
+
+        // Aparición suave al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+        // Filtro por área de formación
+        const areaBtns = document.querySelectorAll('.area-btn');
+        const eduItems = document.querySelectorAll('.edu-item');
+
+        areaBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                areaBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const area = btn.dataset.area;
+                eduItems.forEach((item) => {
+                    item.style.display = (area === 'all' || item.dataset.area === area) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Fondo animado con JavaScript
+        const canvas = document.getElementById('bg-motion-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        const pointer = { x: null, y: null, radius: 130 };
+        const palette = [
+            'rgba(200, 75, 126, 0.42)',
+            'rgba(126, 34, 98, 0.35)',
+            'rgba(124, 93, 250, 0.38)',
+            'rgba(236, 72, 153, 0.34)'
+        ];
+
+        function setupCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            const count = Math.min(58, Math.floor((width * height) / 26000));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                size: Math.random() * 2.6 + 1.4,
+                color: palette[Math.floor(Math.random() * palette.length)]
+            }));
+        }
+
+        function renderMotionBg() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                if (pointer.x !== null && pointer.y !== null) {
+                    const dx = pointer.x - p.x;
+                    const dy = pointer.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < pointer.radius && dist > 0) {
+                        p.x -= (dx / dist) * 0.65;
+                        p.y -= (dy / dist) * 0.65;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const d = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (d < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.strokeStyle = `rgba(200, 75, 126, ${(1 - d / 120) * 0.14})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(renderMotionBg);
+        }
+
+        window.addEventListener('resize', () => {
+            setupCanvas();
+            createParticles();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            pointer.x = null;
+            pointer.y = null;
+        });
+
+        setupCanvas();
+        createParticles();
+        renderMotionBg();
+    </script>
+</body>
+</html>
